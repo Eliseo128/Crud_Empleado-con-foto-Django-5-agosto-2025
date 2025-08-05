@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalles de {{ empleado.nombre_empleado }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+        <h3 class="mb-0">Detalles del Empleado</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                {% if empleado.foto_empleado %}
+                    <img src="{{ empleado.foto_empleado.url }}" class="img-fluid rounded-circle shadow mb-3" alt="Foto de {{ empleado.nombre_empleado }}" style="max-width: 200px;">
+                {% else %}
+                    <i class="fas fa-user-circle fa-8x text-secondary mb-3"></i>
+                {% endif %}
+                <h4 class="card-title">{{ empleado.nombre_empleado }} {{ empleado.apellido_empleado }}</h4>
+            </div>
+            <div class="col-md-8">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Email:</strong> {{ empleado.email_empleado }}</li>
+                    <li class="list-group-item"><strong>Edad:</strong> {{ empleado.edad_empleado }} años</li>
+                    <li class="list-group-item"><strong>Género:</strong> {{ empleado.genero_empleado }}</li>
+                    <li class="list-group-item"><strong>Salario:</strong> ${{ empleado.salario_empleado|default:"No especificado" }}</li>
+                    <li class="list-group-item"><strong>Fecha de Registro:</strong> {{ empleado.created_at|date:"d/m/Y H:i" }}</li>
+                    <li class="list-group-item"><strong>Última Actualización:</strong> {{ empleado.updated|date:"d/m/Y H:i" }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer text-end">
+        <a href="{% url 'inicio' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Volver a la lista
+        </a>
+    </div>
+</div>
+{% endblock %}

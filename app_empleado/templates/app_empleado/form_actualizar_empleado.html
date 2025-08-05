@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Actualizar Empleado{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0">Formulario de Actualización</h3>
+            </div>
+            <div class="card-body">
+                <form action="{% url 'actualizar_empleado' empleado.id %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre(s)</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre_empleado" value="{{ empleado.nombre_empleado }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="apellido" class="form-label">Apellido(s)</label>
+                        <input type="text" class="form-control" id="apellido" name="apellido_empleado" value="{{ empleado.apellido_empleado }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email_empleado" value="{{ empleado.email_empleado }}" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="edad" class="form-label">Edad</label>
+                            <input type="number" class="form-control" id="edad" name="edad_empleado" value="{{ empleado.edad_empleado }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="genero" class="form-label">Género</label>
+                            <select class="form-select" id="genero" name="genero_empleado" required>
+                                <option value="Masculino" {% if empleado.genero_empleado == 'Masculino' %}selected{% endif %}>Masculino</option>
+                                <option value="Femenino" {% if empleado.genero_empleado == 'Femenino' %}selected{% endif %}>Femenino</option>
+                                <option value="Otro" {% if empleado.genero_empleado == 'Otro' %}selected{% endif %}>Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="salario" class="form-label">Salario (Opcional)</label>
+                        <input type="number" step="0.01" class="form-control" id="salario" name="salario_empleado" value="{{ empleado.salario_empleado }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Foto Actual</label>
+                        <div>
+                            {% if empleado.foto_empleado %}
+                                <img src="{{ empleado.foto_empleado.url }}" alt="Foto actual" class="img-thumbnail" width="100">
+                            {% else %}
+                                <p class="text-muted">No hay foto.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="foto" class="form-label">Cambiar Foto (Opcional)</label>
+                        <input type="file" class="form-control" id="foto" name="foto_empleado" accept="image/*">
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'inicio' %}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-warning">Actualizar Empleado</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
